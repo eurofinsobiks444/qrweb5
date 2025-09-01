@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ action }} użytkownika</h3>
+<form method="post" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">Nazwa użytkownika</label>
+    <input class="form-control" type="text" name="username" value="{{ user.username if user else '' }}" required>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Hasło (pozostaw puste, aby nie zmieniać)</label>
+    <input class="form-control" type="password" name="password" {{ 'required' if not user else '' }}>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Rola</label>
+    <select name="role" class="form-select">
+      <option value="user" {% if user and user.role=='user' %}selected{% endif %}>Użytkownik</option>
+      <option value="admin" {% if user and user.role=='admin' %}selected{% endif %}>Administrator</option>
+    </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Lokalizacja</label>
+    <select class="form-select" name="location">
+      {% for loc in locations %}
+        <option value="{{ loc }}" {% if user and user.location==loc %}selected{% endif %}>{{ loc }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">{{ action }}</button>
+    <a class="btn btn-secondary" href="{{ url_for('admin_users') }}">Anuluj</a>
+  </div>
+</form>
+{% endblock %}

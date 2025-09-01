@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ action }} sprzęt</h3>
+<form method="post" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Nazwa sprzętu</label>
+    <input class="form-control" type="text" name="name" value="{{ eq.name if eq else '' }}" required>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Data przyjęcia</label>
+    <input class="form-control" type="date" name="received_date" value="{{ eq.received_date if eq and eq.received_date else '' }}">
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Lokalizacja</label>
+    <select name="location" class="form-select">
+      <option value="">-</option>
+      {% for loc in locations %}
+        <option value="{{ loc }}" {% if eq and eq.location==loc %}selected{% endif %}>{{ loc }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Numer wewnętrzny</label>
+    <input class="form-control" type="text" name="internal_number" value="{{ eq.internal_number if eq else '' }}" required>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Numer seryjny</label>
+    <input class="form-control" type="text" name="serial_number" value="{{ eq.serial_number if eq else '' }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Numer świadectwa wzorcowania</label>
+    <input class="form-control" type="text" name="calibration_cert_no" value="{{ eq.calibration_cert_no if eq else '' }}">
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Data ostatniego wzorcowania</label>
+    <input class="form-control" type="date" name="last_calibration_date" value="{{ eq.last_calibration_date if eq and eq.last_calibration_date else '' }}">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Data następnego wzorcowania</label>
+    <input class="form-control" type="date" name="next_calibration_date" value="{{ eq.next_calibration_date if eq and eq.next_calibration_date else '' }}">
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">{{ action }}</button>
+    <a class="btn btn-secondary" href="{{ url_for('admin_dashboard') }}">Anuluj</a>
+  </div>
+</form>
+{% endblock %}

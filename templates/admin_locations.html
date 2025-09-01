@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Zarządzanie lokalizacjami</h3>
+<a class="btn btn-success mb-3" href="{{ url_for('add_location') }}">+ Dodaj lokalizację</a>
+<table class="table table-striped">
+<thead><tr><th>Nazwa</th><th>Akcje</th></tr></thead>
+<tbody>
+{% for l in locations %}
+<tr>
+  <td>{{ l.name }}</td>
+  <td>
+    <a class="btn btn-sm btn-primary" href="{{ url_for('edit_location', lid=l.id) }}">Edytuj</a>
+    <form method="post" action="{{ url_for('delete_location', lid=l.id) }}" style="display:inline" onsubmit="return confirm('Usuń lokalizację?');">
+      <button class="btn btn-sm btn-danger" type="submit">Usuń</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

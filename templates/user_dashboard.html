@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-4">
+  <h3>Panel użytkownika</h3>
+  <p>Możesz zeskanować (wprowadzić) kod QR urządzenia, aby przypisać je do swojej lokalizacji.</p>
+  <a class="btn btn-primary" href="{{ url_for('scan') }}">Skanuj urządzenie</a>
+</div>
+{% endblock %}

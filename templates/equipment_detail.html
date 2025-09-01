@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Szczegóły sprzętu</h3>
+<div class="row">
+  <div class="col-md-8">
+    <table class="table table-bordered">
+      <tr><th>Nazwa</th><td>{{ eq.name }}</td></tr>
+      <tr><th>Data przyjęcia</th><td>{{ eq.received_date or '-' }}</td></tr>
+      <tr><th>Numer wewnętrzny</th><td>{{ eq.internal_number }}</td></tr>
+      <tr><th>Numer seryjny</th><td>{{ eq.serial_number or '-' }}</td></tr>
+      <tr><th>Lokalizacja</th><td>{{ eq.location or '-' }}</td></tr>
+      <tr><th>Numer świadectwa wzorcowania</th><td>{{ eq.calibration_cert_no or '-' }}</td></tr>
+      <tr><th>Data ostatniego wzorcowania</th><td>{{ eq.last_calibration_date or '-' }}</td></tr>
+      <tr><th>Data następnego wzorcowania</th><td>{{ eq.next_calibration_date or '-' }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<h4>Historia zmian lokalizacji</h4>
+<div class="mb-2">
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin_history') }}">Pełna historia</a>
+</div>
+<table class="table table-sm">
+  <thead><tr><th>Data</th><th>Z</th><th>Na</th><th>Użytkownik</th></tr></thead>
+  <tbody>
+    {% for h in history %}
+    <tr>
+      <td>{{ h.changed_at }}</td>
+      <td>{{ h.from_location or '-' }}</td>
+      <td>{{ h.to_location or '-' }}</td>
+      <td>{{ h.user_name or '-' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

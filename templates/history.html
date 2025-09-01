@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Historia zmian lokalizacji</h3>
+<div class="mb-3">
+  <a class="btn btn-outline-secondary" href="{{ url_for('export_history_csv') }}">Eksportuj CSV</a>
+</div>
+<div class="table-responsive">
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Data i czas (UTC)</th>
+      <th>Sprzęt</th>
+      <th>Z</th>
+      <th>Na</th>
+      <th>Użytkownik</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.changed_at }}</td>
+      <td>{{ r.equipment_name }}</td>
+      <td>{{ r.from_location or '-' }}</td>
+      <td>{{ r.to_location or '-' }}</td>
+      <td>{{ r.user_name or '-' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ action }} lokalizację</h3>
+<form method="post" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Nazwa lokalizacji</label>
+    <input class="form-control" type="text" name="name" value="{{ loc.name if loc else '' }}" required>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">{{ action }}</button>
+    <a class="btn btn-secondary" href="{{ url_for('admin_locations') }}">Anuluj</a>
+  </div>
+</form>
+{% endblock %}
